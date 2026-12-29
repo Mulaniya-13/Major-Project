@@ -50,7 +50,7 @@ const store = MongoStore.create({
     touchAfter: 24*3600,
 });
 
-store.on("error", ()=>{
+store.on("error", (err) => {
     console.log("ERROR in MONGO SESSION STORE", err);
 });
 
@@ -112,11 +112,15 @@ app.all(/.*/,(req,res,next)=>{
     next(new ExpressError(404,"Page Not Found!"));
 });
 
-app.use((err,req,res,next)=>{
-    let {statusCode=500, message="something went wrong!"} =err;
+app.use((err, req, res, next) => {
+    let { statusCode = 500, message = "something went wrong!" } = err;
     console.log(err.stack);
+
+    if (res.headersSent) {
+        return next(err);
+    }
+
     res.status(statusCode).render("error.ejs", { message });
-    // res.status(statusCode).send(message);
 });
 
 app.listen(8080,()=>{

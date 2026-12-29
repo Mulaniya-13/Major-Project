@@ -98,7 +98,7 @@ module.exports.updateListing = async (req, res) => {
     }
 
     req.flash("success", "Listing Updated!");
-    res.redirect("/listings/${id}");
+    res.redirect(`/listings/${id}`);
 };
 
 module.exports.destroyListing = async (req, res) => {
